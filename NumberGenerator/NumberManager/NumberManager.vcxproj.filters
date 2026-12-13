@@ -7,6 +7,9 @@
     <Filter Include="common">
       <UniqueIdentifier>{6B1E3A10-2C4D-4F5E-9A61-0B7C8D9E1F0B}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ipc">
+      <UniqueIdentifier>{6B1E3A10-2C4D-4F5E-9A61-0B7C8D9E1F0C}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp" />
@@ -55,5 +58,32 @@
     <ClCompile Include="..\src\core\OutputFormatter.cpp">
       <Filter>core</Filter>
     </ClCompile>
+    <ClInclude Include="..\src\ipc\ProcessMessage.h">
+      <Filter>ipc</Filter>
+    </ClInclude>
+    <ClCompile Include="..\src\ipc\ProcessMessage.cpp">
+      <Filter>ipc</Filter>
+    </ClCompile>
+    <ClInclude Include="..\src\ipc\UniqueHandle.h">
+      <Filter>ipc</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\ipc\WinApiError.h">
+      <Filter>ipc</Filter>
+    </ClInclude>
+    <ClCompile Include="..\src\ipc\WinApiError.cpp">
+      <Filter>ipc</Filter>
+    </ClCompile>
+    <ClInclude Include="..\src\ipc\PipeConfig.h">
+      <Filter>ipc</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\ipc\PipeClient.h">
+      <Filter>ipc</Filter>
+    </ClInclude>
+    <ClCompile Include="..\src\ipc\PipeClient.cpp">
+      <Filter>ipc</Filter>
+    </ClCompile>
+    <ClInclude Include="..\src\common\PipeSink.h">
+      <Filter>common</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

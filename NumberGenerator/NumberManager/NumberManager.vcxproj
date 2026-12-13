@@ -54,6 +54,15 @@
     <ClInclude Include="..\src\common\ConsoleSink.h" />
     <ClInclude Include="..\src\core\OutputFormatter.h" />
     <ClCompile Include="..\src\core\OutputFormatter.cpp" />
+    <ClInclude Include="..\src\ipc\ProcessMessage.h" />
+    <ClCompile Include="..\src\ipc\ProcessMessage.cpp" />
+    <ClInclude Include="..\src\ipc\UniqueHandle.h" />
+    <ClInclude Include="..\src\ipc\WinApiError.h" />
+    <ClCompile Include="..\src\ipc\WinApiError.cpp" />
+    <ClInclude Include="..\src\ipc\PipeConfig.h" />
+    <ClInclude Include="..\src\ipc\PipeClient.h" />
+    <ClCompile Include="..\src\ipc\PipeClient.cpp" />
+    <ClInclude Include="..\src\common\PipeSink.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

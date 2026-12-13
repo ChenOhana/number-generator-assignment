@@ -77,6 +77,7 @@
     <ClCompile Include="..\src\ipc\PipeClient.cpp" />
     <ClInclude Include="..\src\ipc\PipeServer.h" />
     <ClCompile Include="..\src\ipc\PipeServer.cpp" />
+    <ClInclude Include="..\src\common\PipeSink.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

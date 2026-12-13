@@ -94,5 +94,8 @@
     <ClCompile Include="..\src\ipc\PipeServer.cpp">
       <Filter>ipc</Filter>
     </ClCompile>
+    <ClInclude Include="..\src\common\PipeSink.h">
+      <Filter>common</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
