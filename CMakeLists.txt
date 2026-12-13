@@ -32,3 +32,16 @@ target_link_libraries(AppCommon PUBLIC NumberCore)
 # ---------------------------------------------------------------------------
 add_executable(NumberManager src/apps/level1/main.cpp)
 target_link_libraries(NumberManager PRIVATE AppCommon)
+
+# ---------------------------------------------------------------------------
+# Unit tests (dependency-free, run with `ctest --preset release`).
+# ---------------------------------------------------------------------------
+enable_testing()
+add_executable(UnitTests
+    tests/TestMain.cpp
+    tests/ClassifierTests.cpp
+    tests/HandlerTests.cpp
+    tests/CommandLineTests.cpp
+)
+target_link_libraries(UnitTests PRIVATE AppCommon)
+add_test(NAME UnitTests COMMAND UnitTests)
