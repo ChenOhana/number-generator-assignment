@@ -9,3 +9,9 @@ if(MSVC)
     # Strict conformance and warnings-as-errors keep the code base honest.
     add_compile_options(/W4 /WX /permissive- /utf-8 /EHsc)
 endif()
+
+# ---------------------------------------------------------------------------
+# Core domain logic: classification and category handling.
+# ---------------------------------------------------------------------------
+add_library(NumberCore INTERFACE)
+target_include_directories(NumberCore INTERFACE src/core)
