@@ -18,6 +18,7 @@
     <ClCompile Include="HandlerTests.cpp" />
     <ClCompile Include="CommandLineTests.cpp" />
     <ClCompile Include="ProcessMessageTests.cpp" />
+    <ClCompile Include="PipeTests.cpp" />
     <ClInclude Include="..\src\core\Category.h">
       <Filter>core</Filter>
     </ClInclude>
@@ -67,6 +68,30 @@
       <Filter>ipc</Filter>
     </ClInclude>
     <ClCompile Include="..\src\ipc\ProcessMessage.cpp">
+      <Filter>ipc</Filter>
+    </ClCompile>
+    <ClInclude Include="..\src\ipc\UniqueHandle.h">
+      <Filter>ipc</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\ipc\WinApiError.h">
+      <Filter>ipc</Filter>
+    </ClInclude>
+    <ClCompile Include="..\src\ipc\WinApiError.cpp">
+      <Filter>ipc</Filter>
+    </ClCompile>
+    <ClInclude Include="..\src\ipc\PipeConfig.h">
+      <Filter>ipc</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\ipc\PipeClient.h">
+      <Filter>ipc</Filter>
+    </ClInclude>
+    <ClCompile Include="..\src\ipc\PipeClient.cpp">
+      <Filter>ipc</Filter>
+    </ClCompile>
+    <ClInclude Include="..\src\ipc\PipeServer.h">
+      <Filter>ipc</Filter>
+    </ClInclude>
+    <ClCompile Include="..\src\ipc\PipeServer.cpp">
       <Filter>ipc</Filter>
     </ClCompile>
   </ItemGroup>

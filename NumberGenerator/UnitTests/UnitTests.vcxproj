@@ -49,6 +49,7 @@
     <ClCompile Include="HandlerTests.cpp" />
     <ClCompile Include="CommandLineTests.cpp" />
     <ClCompile Include="ProcessMessageTests.cpp" />
+    <ClCompile Include="PipeTests.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\src\core\Category.h" />
@@ -68,6 +69,14 @@
     <ClCompile Include="..\src\core\OutputFormatter.cpp" />
     <ClInclude Include="..\src\ipc\ProcessMessage.h" />
     <ClCompile Include="..\src\ipc\ProcessMessage.cpp" />
+    <ClInclude Include="..\src\ipc\UniqueHandle.h" />
+    <ClInclude Include="..\src\ipc\WinApiError.h" />
+    <ClCompile Include="..\src\ipc\WinApiError.cpp" />
+    <ClInclude Include="..\src\ipc\PipeConfig.h" />
+    <ClInclude Include="..\src\ipc\PipeClient.h" />
+    <ClCompile Include="..\src\ipc\PipeClient.cpp" />
+    <ClInclude Include="..\src\ipc\PipeServer.h" />
+    <ClCompile Include="..\src\ipc\PipeServer.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>
