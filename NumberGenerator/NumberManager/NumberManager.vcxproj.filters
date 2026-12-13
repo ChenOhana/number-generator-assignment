@@ -49,5 +49,11 @@
     <ClInclude Include="..\src\common\ConsoleSink.h">
       <Filter>common</Filter>
     </ClInclude>
+    <ClInclude Include="..\src\core\OutputFormatter.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClCompile Include="..\src\core\OutputFormatter.cpp">
+      <Filter>core</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>

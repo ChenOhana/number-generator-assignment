@@ -2,9 +2,6 @@
 
 #include "NumberClassifier.h"
 
-#include <format>
-#include <iterator>
-
 namespace numbers {
 
 namespace {
@@ -38,15 +35,6 @@ std::vector<NumberResult> NumberProcessor::processAll(std::span<const int> numbe
         results.push_back(process(number));
     }
     return results;
-}
-
-std::string formatSelection(std::span<const int> numbers)
-{
-    std::string text = "The selected random numbers are:";
-    for (const int number : numbers) {
-        std::format_to(std::back_inserter(text), " {}", number);
-    }
-    return text;
 }
 
 } // namespace numbers

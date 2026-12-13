@@ -52,6 +52,8 @@
     <ClInclude Include="..\src\common\CommandLine.h" />
     <ClCompile Include="..\src\common\CommandLine.cpp" />
     <ClInclude Include="..\src\common\ConsoleSink.h" />
+    <ClInclude Include="..\src\core\OutputFormatter.h" />
+    <ClCompile Include="..\src\core\OutputFormatter.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

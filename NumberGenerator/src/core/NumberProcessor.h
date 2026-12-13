@@ -6,7 +6,6 @@
 #include <array>
 #include <memory>
 #include <span>
-#include <string>
 #include <vector>
 
 namespace numbers {
@@ -27,8 +26,5 @@ public:
 private:
     std::array<std::unique_ptr<ICategoryHandler>, kCategoryCount> handlers_;
 };
-
-// "The selected random numbers are: 12 311 222 32"
-[[nodiscard]] std::string formatSelection(std::span<const int> numbers);
 
 } // namespace numbers

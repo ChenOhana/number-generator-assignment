@@ -2,6 +2,7 @@
 #include "ConsoleSink.h"
 #include "NumberClassifier.h"
 #include "NumberProcessor.h"
+#include "OutputFormatter.h"
 #include "TestFramework.h"
 
 #include <algorithm>
@@ -119,4 +120,18 @@ TEST_CASE(consoleSink_printsSelectionThenOneLinePerResult)
     CHECK_EQ(out.str(), std::string("The selected random numbers are: 311 32\n"
                                     "311: this is an odd number\n"
                                     "32: this number belongs to the others\n"));
+}
+
+TEST_CASE(formatOutput_matchesConsoleOutputExactly)
+{
+    const std::vector<int> selected{311, 32};
+    const std::vector<numbers::NumberResult> results{
+        {311, numbers::Category::Odd, "311: this is an odd number"},
+        {32, numbers::Category::Other, "32: this number belongs to the others"},
+    };
+
+    const std::string output = numbers::formatOutput(selected, results);
+    CHECK_EQ(output, std::string("The selected random numbers are: 311 32\n"
+                                 "311: this is an odd number\n"
+                                 "32: this number belongs to the others\n"));
 }
