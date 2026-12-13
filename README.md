@@ -7,7 +7,7 @@ category, and runs that category's action. It is built step by step in three lev
 |---|---|---|
 | 1 | Categorize random numbers and print the results to the console | ✅ Done |
 | 2 | Two processes: **NumberManager** sends its output over a **named pipe** as a `ProcessMessage`, and **PipeServer** receives it and prints it | ✅ Done |
-| 3 | Add an **IAT hook** that intercepts each `ProcessMessage` written to the pipe, prints it, and forwards it unchanged | 🚧 Planned |
+| 3 | An **IAT hook** that intercepts each `ProcessMessage` written to the pipe, prints it, and forwards it unchanged | 📋 Designed, not implemented (see [Level 3](#level-3-iat-hook-design)) |
 
 The code was written with three goals in mind: **design**, **readability** and **performance**.
 
@@ -343,7 +343,86 @@ library, so the solution builds without downloading anything. Highlights:
 
 ---
 
+## Level 3: IAT hook (design)
+
+Level 3 is **designed but not implemented** in this submission, for lack of time.
+This section records the intended design so it can be built on the groundwork already
+in place.
+
+### Goal
+
+Intercept each `ProcessMessage` as NumberManager writes it to the pipe, print it, then
+let it continue to the pipe server unchanged. The hook runs **inside the NumberManager
+process** — no code is injected into another process, and the pipe server still receives
+exactly the same bytes.
+
+### How it would work
+
+When NumberManager sends a message, the real system call is `WriteFile`, made from
+`PipeClient::send`. Because `WriteFile` is an imported function, the call goes through a
+slot in NumberManager's **Import Address Table (IAT)**. Overwriting that one slot with a
+detour of the same signature redirects every `WriteFile` call the process makes into our
+code first:
+
+```
+PipeClient::send ─► WriteFile import slot ─► detour ─► decode + print ProcessMessage
+                                                  │
+                                                  └─► real WriteFile ─► pipe ─► PipeServer
+```
+
+The detour would:
+
+1. Pass the call straight through unless `GetFileType(handle) == FILE_TYPE_PIPE`, so
+   console writes are never touched.
+2. Decode the buffer with `ProcessMessage::deserialize` (wrapped in try/catch, so
+   non-message data is ignored rather than printed as garbage).
+3. Print the decoded message as `[HOOK] ...`.
+4. Call the **original** `WriteFile` and return its result unchanged.
+
+### Planned structure
+
+- A **separate static-library project, `NumberHook`**, linked into NumberManager, so the
+  hook lives *inside* the executable.
+- `IFunctionPatch` — a small interface (`install` / `uninstall` / `original`). This is
+  the seam that lets the hooking mechanism be swapped later (for example to the
+  [MinHook](https://github.com/TsudaKageyu/minhook) library) without changing the hook
+  logic.
+- `IatPatch` — the IAT implementation of `IFunctionPatch`: it walks the module's PE
+  import table to find the `WriteFile` slot, makes the page writable with
+  `VirtualProtect`, saves the original pointer and writes the detour, and restores the
+  original on `uninstall()` / destruction (RAII).
+- `WriteFilePipeHook` — ties `WriteFile` to `ProcessMessage`: it owns the patch, provides
+  the detour, and reports each decoded message through a callback (print in the app,
+  record in a test).
+
+### Why the existing code is ready for it
+
+- `PipeClient::send` already issues a **single `WriteFile`** carrying one complete
+  serialized message, so the detour sees a whole `ProcessMessage` in one buffer.
+- `ProcessMessage::deserialize` already parses and validates a full message from a byte
+  span.
+- The call is made from NumberManager's own code, so the import to patch is in
+  NumberManager's IAT.
+
+### Planned integration and safety
+
+- Enabled with a `--hook` flag on NumberManager, so default (Level 2) behaviour is
+  unchanged.
+- A `thread_local` re-entrancy guard, so the hook can never process a `WriteFile` issued
+  by its own printing.
+- Restricted to pipe handles via `GetFileType`.
+- RAII restore of the IAT slot, so the patch is always reverted.
+
+---
+
 ## Commit history
 
 Commits follow the [seven rules of a great Git commit message](https://cbea.ms/git-commit/):
 a short subject in imperative mood, and a body that explains *what* changed and *why*.
+
+### A note on the AI model used
+
+This project was built with Claude Code. Part way through, the model was switched from
+**Claude Opus 5.5 to Claude Opus 4.8**. Commits up to and including Level 2's
+documentation were co-authored by Opus 5.5; any later commits are co-authored by Opus 4.8,
+as recorded in the `Co-Authored-By` trailers.
