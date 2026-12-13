@@ -8,7 +8,7 @@
   <ItemDefinitionGroup>
     <ClCompile>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(SolutionRoot)src\core;$(SolutionRoot)src\common;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionRoot)src\core;$(SolutionRoot)src\common;$(SolutionRoot)src\ipc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <!-- Strict conformance and warnings-as-errors keep the code base honest. -->
       <WarningLevel>Level4</WarningLevel>
       <TreatWarningAsError>true</TreatWarningAsError>

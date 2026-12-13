@@ -7,6 +7,9 @@
     <Filter Include="common">
       <UniqueIdentifier>{6B1E3A10-2C4D-4F5E-9A61-0B7C8D9E1F0B}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ipc">
+      <UniqueIdentifier>{6B1E3A10-2C4D-4F5E-9A61-0B7C8D9E1F0C}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="TestFramework.h" />
@@ -14,6 +17,7 @@
     <ClCompile Include="ClassifierTests.cpp" />
     <ClCompile Include="HandlerTests.cpp" />
     <ClCompile Include="CommandLineTests.cpp" />
+    <ClCompile Include="ProcessMessageTests.cpp" />
     <ClInclude Include="..\src\core\Category.h">
       <Filter>core</Filter>
     </ClInclude>
@@ -58,6 +62,12 @@
     </ClInclude>
     <ClCompile Include="..\src\core\OutputFormatter.cpp">
       <Filter>core</Filter>
+    </ClCompile>
+    <ClInclude Include="..\src\ipc\ProcessMessage.h">
+      <Filter>ipc</Filter>
+    </ClInclude>
+    <ClCompile Include="..\src\ipc\ProcessMessage.cpp">
+      <Filter>ipc</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
