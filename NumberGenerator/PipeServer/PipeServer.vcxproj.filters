@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="ipc">
+      <UniqueIdentifier>{6B1E3A10-2C4D-4F5E-9A61-0B7C8D9E1F0C}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp" />
+    <ClInclude Include="..\src\ipc\ProcessMessage.h">
+      <Filter>ipc</Filter>
+    </ClInclude>
+    <ClCompile Include="..\src\ipc\ProcessMessage.cpp">
+      <Filter>ipc</Filter>
+    </ClCompile>
+    <ClInclude Include="..\src\ipc\UniqueHandle.h">
+      <Filter>ipc</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\ipc\WinApiError.h">
+      <Filter>ipc</Filter>
+    </ClInclude>
+    <ClCompile Include="..\src\ipc\WinApiError.cpp">
+      <Filter>ipc</Filter>
+    </ClCompile>
+    <ClInclude Include="..\src\ipc\PipeConfig.h">
+      <Filter>ipc</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\ipc\PipeServer.h">
+      <Filter>ipc</Filter>
+    </ClInclude>
+    <ClCompile Include="..\src\ipc\PipeServer.cpp">
+      <Filter>ipc</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>
