@@ -1,11 +1,12 @@
 # Build output
-build/
+bin/
+obj/
+x64/
 out/
 
 # Visual Studio state
 .vs/
 *.user
-CMakeUserPresets.json
 
 # Assignment brief (proprietary - must not be published)
 *.docx
