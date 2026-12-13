@@ -37,11 +37,16 @@ int main(int argc, char* argv[])
             ? numbers::RandomNumberGenerator(*options.seed)
             : numbers::RandomNumberGenerator();
 
+        // 1. Generate the numbers.
         const std::vector<int> selected = rng.generate(count);
 
+        // 2. Process them.
         numbers::NumberProcessor processor(rng);
+        const std::vector<numbers::NumberResult> results = processor.processAll(selected);
+
+        // 3. Send the output to the sink.
         numbers::app::ConsoleSink sink(std::cout);
-        processor.processAll(selected, sink);
+        sink.publish(selected, results);
     } catch (const std::exception& error) {
         std::cerr << "Error: " << error.what() << '\n'
                   << "Usage: NumberManager [count] [--seed <value>]\n";

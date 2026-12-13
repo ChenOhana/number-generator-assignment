@@ -92,7 +92,7 @@ usage line, and the program exits with code `1`.
     │
     ├── NumberManager/              ▶ Executable: the Level 1 console app
     │   ├── NumberManager.vcxproj
-    │   └── main.cpp                Puts the pieces together: parse args → select → process → print
+    │   └── main.cpp                Parse args, then: generate → process → publish to sink
     │
     ├── UnitTests/                  ▶ Executable: the test suite (runs after each build)
     │   ├── UnitTests.vcxproj
@@ -108,6 +108,7 @@ usage line, and the program exits with code `1`.
         │   ├── NumberClassifier.h      constexpr classify() and digit helpers
         │   ├── CategoryHandlers.h/.cpp One strategy class per category
         │   ├── NumberProcessor.h/.cpp  Classifies numbers and calls their handlers
+        │   ├── NumberResult.h          Result of one number: number, category, text
         │   ├── IResultSink.h           Where results go (console now, pipe in Level 2)
         │   └── RandomNumberGenerator.h/.cpp  Seedable random numbers in 1..999
         └── common/                 Helpers shared by the executables
@@ -123,21 +124,19 @@ Explorer they appear under **core** and **common** folders.
 ## Design
 
 ```
-            main.cpp
-               │  parses arguments, creates the objects
-               ▼
-   RandomNumberGenerator ──► selected numbers
-               │
-               ▼
-        NumberProcessor ── classify(n) ──► Category
-               │                              │
-               │      handlers_[category] ◄───┘   (O(1) array lookup)
-               ▼
-        ICategoryHandler::handle(n) ──► NumberResult { number, category, text }
-               │
-               ▼
-          IResultSink  ──►  ConsoleSink (Level 1)
-                       ──►  PipeSink    (Level 2, planned)
+main.cpp runs three separate steps:
+
+  1. Generate   RandomNumberGenerator::generate(X)    ──► selected numbers
+                                                             │
+  2. Process    NumberProcessor::processAll(selected) ◄──────┘
+                   │  classify(n) ──► Category
+                   │  handlers_[category]->handle(n)     (O(1) array lookup)
+                   ▼
+                std::vector<NumberResult> { number, category, text }
+                                                             │
+  3. Publish    IResultSink::publish(selected, results) ◄────┘
+                   ├──► ConsoleSink (Level 1)
+                   └──► PipeSink    (Level 2, planned)
 ```
 
 ### Main decisions
@@ -152,8 +151,11 @@ Explorer they appear under **core** and **common** folders.
     touches one class plus one line in `NumberProcessor`.
   - The processor finds the handler with a fixed-size array indexed by category:
     no `switch`, no map, O(1).
-- **Handlers return text instead of printing.**
-  - Results go to an `IResultSink`, so the logic doesn't know where its output ends up.
+- **Generating, processing and publishing are separate steps.**
+  - `NumberProcessor::processAll` only computes results and returns them as a
+    `std::vector<NumberResult>`. It knows nothing about sinks or I/O.
+  - `main` then hands the numbers and the results to an `IResultSink`, so the
+    logic doesn't know where its output ends up.
   - Level 2 will add a `PipeSink` that sends results over the pipe as
     `ProcessMessage` objects, without changing anything in `src/core`.
 - **Random numbers can be injected and seeded.** Handlers that need random numbers
@@ -179,6 +181,8 @@ Numbers are limited to `1..999`, so every digit loop runs at most three times.
 | Odd / three digits / other handlers | O(1) | O(1) | One formatted string |
 | "Starts with 1" handler | O(k log k) | O(k) | k = the number itself, **at most 198** (see below) |
 | Selecting X numbers | O(X) | O(X) | `reserve` up front, so the vector is allocated once |
+| Processing X numbers | O(X) | O(X) | Results kept in a vector reserved up front; each text has a fixed upper size |
+| Publishing to a sink | O(X) | O(1) extra | One pass over the results |
 | **Whole run** | **O(X)** | **O(X)** | The cost per number has a fixed upper limit |
 
 **Why k is at most 198:** odd numbers are caught by rule 1 first, so only *even* numbers

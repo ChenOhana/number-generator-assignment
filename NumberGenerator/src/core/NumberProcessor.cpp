@@ -30,12 +30,14 @@ NumberResult NumberProcessor::process(int number)
     return {number, category, handlers_[indexOf(category)]->handle(number)};
 }
 
-void NumberProcessor::processAll(std::span<const int> numbers, IResultSink& sink)
+std::vector<NumberResult> NumberProcessor::processAll(std::span<const int> numbers)
 {
-    sink.onSelection(numbers);
+    std::vector<NumberResult> results;
+    results.reserve(numbers.size());
     for (const int number : numbers) {
-        sink.onResult(process(number));
+        results.push_back(process(number));
     }
+    return results;
 }
 
 std::string formatSelection(std::span<const int> numbers)

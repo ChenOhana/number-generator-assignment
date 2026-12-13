@@ -41,6 +41,7 @@
   <ItemGroup>
     <ClInclude Include="..\src\core\Category.h" />
     <ClInclude Include="..\src\core\NumberClassifier.h" />
+    <ClInclude Include="..\src\core\NumberResult.h" />
     <ClInclude Include="..\src\core\IResultSink.h" />
     <ClInclude Include="..\src\core\CategoryHandlers.h" />
     <ClCompile Include="..\src\core\CategoryHandlers.cpp" />

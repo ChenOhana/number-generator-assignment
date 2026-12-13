@@ -7,20 +7,18 @@
 
 namespace numbers::app {
 
-// Writes results to a stream, one line each. Uses '\n' rather than
-// std::endl to avoid forcing a flush per line.
+// Writes the selection and each result to a stream, one line each. Uses
+// '\n' rather than std::endl to avoid forcing a flush per line.
 class ConsoleSink final : public IResultSink {
 public:
     explicit ConsoleSink(std::ostream& out) noexcept : out_(out) {}
 
-    void onSelection(std::span<const int> numbers) override
+    void publish(std::span<const int> selected, std::span<const NumberResult> results) override
     {
-        out_ << formatSelection(numbers) << '\n';
-    }
-
-    void onResult(const NumberResult& result) override
-    {
-        out_ << result.text << '\n';
+        out_ << formatSelection(selected) << '\n';
+        for (const NumberResult& result : results) {
+            out_ << result.text << '\n';
+        }
     }
 
 private:

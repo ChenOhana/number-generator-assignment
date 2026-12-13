@@ -1,4 +1,5 @@
 #include "CategoryHandlers.h"
+#include "ConsoleSink.h"
 #include "NumberClassifier.h"
 #include "NumberProcessor.h"
 #include "TestFramework.h"
@@ -19,18 +20,6 @@ std::vector<int> parseNumbers(const std::string& text)
     }
     return values;
 }
-
-class RecordingSink final : public numbers::IResultSink {
-public:
-    void onSelection(std::span<const int> numbers) override
-    {
-        selection = numbers::formatSelection(numbers);
-    }
-    void onResult(const numbers::NumberResult& result) override { results.push_back(result); }
-
-    std::string selection;
-    std::vector<numbers::NumberResult> results;
-};
 
 } // namespace
 
@@ -84,19 +73,16 @@ TEST_CASE(processor_handlesSpecExample)
 {
     numbers::RandomNumberGenerator rng(1);
     numbers::NumberProcessor processor(rng);
-    RecordingSink sink;
-
     const std::vector<int> selected{12, 311, 222, 32};
-    processor.processAll(selected, sink);
+    const std::vector<numbers::NumberResult> results = processor.processAll(selected);
 
-    CHECK_EQ(sink.selection, std::string("The selected random numbers are: 12 311 222 32"));
-    CHECK_EQ(sink.results.size(), std::size_t{4});
-    CHECK(sink.results[0].category == numbers::Category::StartsWithOne);
-    CHECK(sink.results[0].text.starts_with("12:  starts with 1 [origin list: "));
-    CHECK_EQ(sink.results[1].text, std::string("311: this is an odd number"));
-    CHECK_EQ(sink.results[2].text,
+    CHECK_EQ(results.size(), std::size_t{4});
+    CHECK(results[0].category == numbers::Category::StartsWithOne);
+    CHECK(results[0].text.starts_with("12:  starts with 1 [origin list: "));
+    CHECK_EQ(results[1].text, std::string("311: this is an odd number"));
+    CHECK_EQ(results[2].text,
              std::string("222: the digit's multiplications are equal to 8"));
-    CHECK_EQ(sink.results[3].text, std::string("32: this number belongs to the others"));
+    CHECK_EQ(results[3].text, std::string("32: this number belongs to the others"));
 }
 
 TEST_CASE(randomGenerator_staysInRangeAndIsReproducible)
@@ -109,4 +95,28 @@ TEST_CASE(randomGenerator_staysInRangeAndIsReproducible)
     CHECK(a == b);
     CHECK_EQ(*std::ranges::min_element(a), numbers::kMinNumber);
     CHECK_EQ(*std::ranges::max_element(a), numbers::kMaxNumber);
+}
+
+TEST_CASE(formatSelection_listsAllNumbers)
+{
+    const std::vector<int> selected{12, 311, 222, 32};
+    CHECK_EQ(numbers::formatSelection(selected),
+             std::string("The selected random numbers are: 12 311 222 32"));
+}
+
+TEST_CASE(consoleSink_printsSelectionThenOneLinePerResult)
+{
+    const std::vector<int> selected{311, 32};
+    const std::vector<numbers::NumberResult> results{
+        {311, numbers::Category::Odd, "311: this is an odd number"},
+        {32, numbers::Category::Other, "32: this number belongs to the others"},
+    };
+
+    std::ostringstream out;
+    numbers::app::ConsoleSink sink(out);
+    sink.publish(selected, results);
+
+    CHECK_EQ(out.str(), std::string("The selected random numbers are: 311 32\n"
+                                    "311: this is an odd number\n"
+                                    "32: this number belongs to the others\n"));
 }

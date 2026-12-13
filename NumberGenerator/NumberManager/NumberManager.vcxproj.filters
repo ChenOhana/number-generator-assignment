@@ -16,6 +16,9 @@
     <ClInclude Include="..\src\core\NumberClassifier.h">
       <Filter>core</Filter>
     </ClInclude>
+    <ClInclude Include="..\src\core\NumberResult.h">
+      <Filter>core</Filter>
+    </ClInclude>
     <ClInclude Include="..\src\core\IResultSink.h">
       <Filter>core</Filter>
     </ClInclude>
