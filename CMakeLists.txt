@@ -13,5 +13,9 @@ endif()
 # ---------------------------------------------------------------------------
 # Core domain logic: classification and category handling.
 # ---------------------------------------------------------------------------
-add_library(NumberCore INTERFACE)
-target_include_directories(NumberCore INTERFACE src/core)
+add_library(NumberCore STATIC
+    src/core/CategoryHandlers.cpp
+    src/core/NumberProcessor.cpp
+    src/core/RandomNumberGenerator.cpp
+)
+target_include_directories(NumberCore PUBLIC src/core)
