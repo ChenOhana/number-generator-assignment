@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="core">
+      <UniqueIdentifier>{6B1E3A10-2C4D-4F5E-9A61-0B7C8D9E1F0A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="common">
+      <UniqueIdentifier>{6B1E3A10-2C4D-4F5E-9A61-0B7C8D9E1F0B}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="TestFramework.h" />
+    <ClCompile Include="TestMain.cpp" />
+    <ClCompile Include="ClassifierTests.cpp" />
+    <ClCompile Include="HandlerTests.cpp" />
+    <ClCompile Include="CommandLineTests.cpp" />
+    <ClInclude Include="..\src\core\Category.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\core\NumberClassifier.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\core\IResultSink.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\core\CategoryHandlers.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClCompile Include="..\src\core\CategoryHandlers.cpp">
+      <Filter>core</Filter>
+    </ClCompile>
+    <ClInclude Include="..\src\core\NumberProcessor.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClCompile Include="..\src\core\NumberProcessor.cpp">
+      <Filter>core</Filter>
+    </ClCompile>
+    <ClInclude Include="..\src\core\RandomNumberGenerator.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClCompile Include="..\src\core\RandomNumberGenerator.cpp">
+      <Filter>core</Filter>
+    </ClCompile>
+    <ClInclude Include="..\src\common\CommandLine.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClCompile Include="..\src\common\CommandLine.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClInclude Include="..\src\common\ConsoleSink.h">
+      <Filter>common</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

@@ -12,14 +12,14 @@
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
-    <ProjectGuid>{6B1E3A10-2C4D-4F5E-9A61-0B7C8D9E1F01}</ProjectGuid>
-    <RootNamespace>NumberCore</RootNamespace>
+    <ProjectGuid>{6B1E3A10-2C4D-4F5E-9A61-0B7C8D9E1F03}</ProjectGuid>
+    <RootNamespace>NumberManager</RootNamespace>
     <Keyword>Win32Proj</Keyword>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Label="Configuration">
-    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <ConfigurationType>Application</ConfigurationType>
     <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
@@ -35,21 +35,22 @@
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
     <Import Project="$(SolutionRoot)Common.props" />
   </ImportGroup>
-  <ItemDefinitionGroup>
-    <ClCompile>
-      <AdditionalIncludeDirectories>$(ProjectDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-    </ClCompile>
-  </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="Category.h" />
-    <ClInclude Include="NumberClassifier.h" />
-    <ClInclude Include="IResultSink.h" />
-    <ClInclude Include="CategoryHandlers.h" />
-    <ClCompile Include="CategoryHandlers.cpp" />
-    <ClInclude Include="NumberProcessor.h" />
-    <ClCompile Include="NumberProcessor.cpp" />
-    <ClInclude Include="RandomNumberGenerator.h" />
-    <ClCompile Include="RandomNumberGenerator.cpp" />
+    <ClCompile Include="main.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\src\core\Category.h" />
+    <ClInclude Include="..\src\core\NumberClassifier.h" />
+    <ClInclude Include="..\src\core\IResultSink.h" />
+    <ClInclude Include="..\src\core\CategoryHandlers.h" />
+    <ClCompile Include="..\src\core\CategoryHandlers.cpp" />
+    <ClInclude Include="..\src\core\NumberProcessor.h" />
+    <ClCompile Include="..\src\core\NumberProcessor.cpp" />
+    <ClInclude Include="..\src\core\RandomNumberGenerator.h" />
+    <ClCompile Include="..\src\core\RandomNumberGenerator.cpp" />
+    <ClInclude Include="..\src\common\CommandLine.h" />
+    <ClCompile Include="..\src\common\CommandLine.cpp" />
+    <ClInclude Include="..\src\common\ConsoleSink.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

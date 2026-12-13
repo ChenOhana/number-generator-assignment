@@ -36,12 +36,8 @@
     <Import Project="$(SolutionRoot)Common.props" />
   </ImportGroup>
   <ItemDefinitionGroup>
-    <ClCompile>
-      <AdditionalIncludeDirectories>$(SolutionRoot)src\core;$(SolutionRoot)src\apps\common;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-    </ClCompile>
-  </ItemDefinitionGroup>
-  <ItemDefinitionGroup>
     <PostBuildEvent>
+      <!-- Run the tests as part of the build so a failing test fails the build. -->
       <Command>"$(TargetPath)"</Command>
       <Message>Running unit tests</Message>
     </PostBuildEvent>
@@ -54,12 +50,18 @@
     <ClCompile Include="CommandLineTests.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\src\core\NumberCore.vcxproj">
-      <Project>{6B1E3A10-2C4D-4F5E-9A61-0B7C8D9E1F01}</Project>
-    </ProjectReference>
-    <ProjectReference Include="..\src\apps\common\AppCommon.vcxproj">
-      <Project>{6B1E3A10-2C4D-4F5E-9A61-0B7C8D9E1F02}</Project>
-    </ProjectReference>
+    <ClInclude Include="..\src\core\Category.h" />
+    <ClInclude Include="..\src\core\NumberClassifier.h" />
+    <ClInclude Include="..\src\core\IResultSink.h" />
+    <ClInclude Include="..\src\core\CategoryHandlers.h" />
+    <ClCompile Include="..\src\core\CategoryHandlers.cpp" />
+    <ClInclude Include="..\src\core\NumberProcessor.h" />
+    <ClCompile Include="..\src\core\NumberProcessor.cpp" />
+    <ClInclude Include="..\src\core\RandomNumberGenerator.h" />
+    <ClCompile Include="..\src\core\RandomNumberGenerator.cpp" />
+    <ClInclude Include="..\src\common\CommandLine.h" />
+    <ClCompile Include="..\src\common\CommandLine.cpp" />
+    <ClInclude Include="..\src\common\ConsoleSink.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>
